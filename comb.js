@@ -1,13 +1,6 @@
 function changeCombColor() {
     comb = document.getElementById("comb");
 
-    // // Reset animation by temporarily removing the animation property
-    // comb.style.animation = '';  // Remove the current animation
-
-    // comb.style.animation = "combColorChange 2s";
-
-    
-
     console.log("changeCombColor() accessed");
 
     var lightness = 100;
@@ -21,7 +14,4 @@ function changeCombColor() {
         }
     }    
     iterate(); // Start the loop
-
-
-
 }
