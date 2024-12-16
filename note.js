@@ -19,7 +19,7 @@ class Note {
             console.log(this.frequency);
             playSound(this.frequency);
             this.round = round;
-            document.getElementById("comb").style.backgroundColor = 'white';
+            changeCombColor();
         }
         
         // console.log(this.offset);
