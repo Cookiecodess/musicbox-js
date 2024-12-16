@@ -7,6 +7,7 @@
         <canvas id="myCanvas" style="background-color: rgb(41, 23, 0);"></canvas>
         <script src="cylinder.js"></script>
         <script src="note.js"></script>
+        <script src="sound.js"></script>
         <script>
             const size = 500;
             myCanvas.width = 500;
@@ -17,10 +18,12 @@
             const cylRadius = 100;
             const cylCenter = size / 2;
             const noteRadius = 4;
-            const speed = 0.01;
+            const noteSpeed = 0.01;
+            const noteFrequency = 880;
+            const noteOffset = 350/360*2*Math.PI;
             
             const cylinder = new Cylinder(cylCenter, cylRadius);
-            const note = new Note(cylinder, noteRadius, speed, 440, 0 );
+            const note = new Note(cylinder, noteRadius, noteSpeed, noteFrequency, noteOffset);
             
             // cylinder.draw(ctx);
             // // note.move();

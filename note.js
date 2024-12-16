@@ -15,6 +15,7 @@ class Note {
         const round = Math.floor(this.offset / (Math.PI*2));
         if (this.round != round) {
             console.log("*play*");
+            playSound(this.frequency);
             this.round = round;
         }
         
