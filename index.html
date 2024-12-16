@@ -16,11 +16,28 @@
 
             const cylRadius = 100;
             const cylCenter = size / 2;
-            const noteRadius = 50;
+            const noteRadius = 4;
+            const speed = 0.05;
             
             const cylinder = new Cylinder(cylCenter, cylRadius);
+            const note = new Note(noteRadius, speed, cylinder);
             
-            cylinder.draw(ctx);
+            // cylinder.draw(ctx);
+            // // note.move();
+            // note.draw(ctx);
+
+            animate();
+
+            function animate() {
+                ctx.clearRect(0, 0, size, size); // clear previous frame
+                // tracks.forEach((track) => track.draw(ctx));
+                // balls.forEach((ball) => ball.move());
+                // balls.forEach((ball) => ball.draw(ctx));
+                cylinder.draw(ctx);
+                note.move();
+                note.draw(ctx);
+                requestAnimationFrame(animate); // call next frame
+            }
         </script>
     </body>
 </html>

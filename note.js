@@ -1,15 +1,19 @@
 class Note {
-    constructor(radius, cylinder, startPos=0) {
+    constructor(radius, speed, cylinder) {
         this.radius = radius;
         this.cylinder = cylinder;
-        this.startPos = startPos;
+        this.speed = speed;
         this.offset = 0;
-        this.position = this.cylinder.getPosition(offset);
+        this.position = this.cylinder.getPosition(this.offset);
     }
 
-    
+    move() {
+        this.offset += this.speed;
+        this.position = this.cylinder.getPosition(this.offset);
+    }
 
     draw(ctx) {
+        // if (offset )
         ctx.beginPath();
         // for (let a = 0; a < Math.PI*2; a += 0.01) {
         //     x = this.position.x + Math.cos(a) * this.radius;
