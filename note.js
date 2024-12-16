@@ -1,10 +1,12 @@
 class Note {
-    constructor(cylinder, radius, speed, frequency, offset) {
+    constructor(cylinder, radius, speed, frequency, startPos) {
         this.cylinder = cylinder;
         this.radius = radius;
         this.speed = speed;
         this.frequency = frequency;
-        this.offset = offset;
+        this.startPos = startPos;
+
+        this.offset = this.startPos;
         this.round = 0;
         this.position = this.cylinder.getPosition(this.offset);
     }
@@ -14,9 +16,10 @@ class Note {
         this.position = this.cylinder.getPosition(this.offset);
         const round = Math.floor(this.offset / (Math.PI*2));
         if (this.round != round) {
-            console.log("*play*");
+            console.log(this.frequency);
             playSound(this.frequency);
             this.round = round;
+            document.getElementById("comb").style.backgroundColor = 'white';
         }
         
         // console.log(this.offset);
@@ -24,7 +27,7 @@ class Note {
     }
 
     draw(ctx) {
-        const angle = this.offset % (Math.PI*2);
+        const angle = Math.abs(this.offset) % (Math.PI*2);
         // only draw note when it's on "front side" of cylinder
         if (angle < Math.PI/2 || angle > Math.PI*3/2) {
             ctx.beginPath();

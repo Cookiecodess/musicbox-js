@@ -2,12 +2,33 @@
 <html>
     <head>
         <title>Music Box</title>
+        <style>
+            .container {
+                position: relative;
+            }
+            .myCanvas {
+                background-color: rgb(41, 23, 0);   
+            }
+            .comb {
+                height:2px; 
+                width:30px;
+                background-color: rgb(210, 186, 81); 
+                z-index: 1; 
+                position: absolute;
+                top: 50%;
+                left: 256px;
+            }
+        </style>
     </head>
     <body>
-        <canvas id="myCanvas" style="background-color: rgb(41, 23, 0);"></canvas>
+        <div class="container">
+            <canvas id="myCanvas" class="myCanvas"></canvas>
+            <div id="comb" class="comb"></div>
+        </div>
         <script src="cylinder.js"></script>
         <script src="note.js"></script>
         <script src="sound.js"></script>
+        <script src="comb.js"></script>
         <script>
             const size = 500;
             myCanvas.width = 500;
@@ -17,17 +38,69 @@
 
             const cylRadius = 100;
             const cylCenter = size / 2;
-            const noteRadius = 4;
-            const noteSpeed = 0.01;
-            const noteFrequency = 880;
-            const noteOffset = 350/360*2*Math.PI;
-            
             const cylinder = new Cylinder(cylCenter, cylRadius);
-            const note = new Note(cylinder, noteRadius, noteSpeed, noteFrequency, noteOffset);
+
+
+            const frq = {
+                C4: 261.63,
+                Cs4: 277.18,
+                Db4: 277.18,
+                D4: 293.66,
+                Ds4: 311.13,
+                Eb4: 311.13,
+                E4: 329.63,
+                F4: 349.23,
+                Fs4: 369.99,
+                Gb4: 369.99,
+                G4: 392.00,
+                Gs4: 415.30,
+                Ab4: 415.30,
+                A4: 440.00,
+                As4: 466.16,
+                Bb4: 466.16,
+                B4: 493.88,
+                C5: 523.25,
+                Cs5: 554.37,
+                Db5: 554.37,
+                D5: 587.33,
+                Ds5: 622.25,
+                Eb5: 622.25,
+                E5: 659.26,
+                F5: 698.46,
+                Fs5: 739.99,
+                Gb5: 739.99,
+                G5: 783.99,
+                Gs5: 830.61,
+                Ab5: 830.61,
+                A5: 880.00,
+                As5: 932.33,
+                Bb5: 932.33,
+                B5: 987.77
+            };
+
             
-            // cylinder.draw(ctx);
-            // // note.move();
-            // note.draw(ctx);
+            const noteRadius = 4;
+            const noteSpeed = 0.02;
+            
+            // const noteBeats = [3, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 3, 1, 2, 2, 2];
+            // const noteFrequencies = [frq.G5, frq.F5, frq.E5, frq.D5, frq.C5, frq.D5, frq.E5, frq.C5, frq.D5, frq.E5, frq.F5, frq.D5, frq.E5, frq.D5, frq.C5, frq.B5, frq.C5];
+            const noteBeats = [2, 1, 1, 2, 2];
+            const noteFrequencies = [frq.D5, frq.F5, frq.G5, frq.F5, frq.E5];
+            const notes = [];
+            const N = noteBeats.length;
+            const beat_sum = noteBeats.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+            const radian_per_beat = (Math.PI*2) / beat_sum;
+
+            var startPos = 320/360*2*Math.PI; // in radian. 
+            const firstNote = new Note(cylinder, noteRadius, noteSpeed, noteFrequencies[0], startPos);
+            console.log(startPos/Math.PI);
+            notes.push(firstNote);
+            for (let i = 1; i < N; i++) {
+                startPos -= noteBeats[i-1] * radian_per_beat;
+                console.log(startPos/Math.PI);
+                const note = new Note(cylinder, noteRadius, noteSpeed, noteFrequencies[i], startPos);
+                notes.push(note);
+            }
 
             animate();
 
@@ -37,8 +110,8 @@
                 // balls.forEach((ball) => ball.move());
                 // balls.forEach((ball) => ball.draw(ctx));
                 cylinder.draw(ctx);
-                note.move();
-                note.draw(ctx);
+                notes.forEach((note) => note.move());
+                notes.forEach((note) => note.draw(ctx));
                 requestAnimationFrame(animate); // call next frame
             }
         </script>

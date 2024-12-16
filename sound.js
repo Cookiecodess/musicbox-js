@@ -15,3 +15,4 @@ function playSound(frequency = 440, duration = 1) {
     osc.start();
     osc.stop(audioCtx.currentTime + duration);
 }
+
